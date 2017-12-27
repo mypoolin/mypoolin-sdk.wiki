@@ -29,7 +29,7 @@ Add this line to your **module level** `build.gradle` file in your studio projec
 
 
 ### Requirements
-####**SUPPORTED ANDROID API LEVEL**
+**SUPPORTED ANDROID API LEVEL**
 + MinSDK = 17
 + Targeted = 26
 
