@@ -20,4 +20,5 @@ The apk built with code from this repository is published on the [Play Store](ht
 > >1.2.2 via Mypoolin App
 
 **2. P2M Payments**
-**3. Group Splitting **
+
+**3. Group Splitting**
