@@ -40,9 +40,9 @@ public class MyApplication extends Application {
         UiUtil.initLogos();
 
         FirebaseOptions options = new FirebaseOptions.Builder()
-                .setApplicationId("1:388503048082:android:1f0ecfca2c24532a")
-                .setApiKey("AIzaSyBAYBLw5xWyJU_uSOIFHayRSpBduDw-2D0")
-                .setDatabaseUrl("https://firedemo-49b5d.firebaseio.com/")
+                .setApplicationId("<SHARED FIREBASE APPLICATION ID>)
+                .setApiKey("<SHARED FIREBASE API KEY>)
+                .setDatabaseUrl("<SHARED FIREBASE DB URL>)
                 .build();
         FirebaseApp.initializeApp(this, options, "Mypoolin <MERCHNAT-NAME>);
     }
