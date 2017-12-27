@@ -44,7 +44,7 @@ public class MyApplication extends Application {
                 .setApiKey("AIzaSyBAYBLw5xWyJU_uSOIFHayRSpBduDw-2D0")
                 .setDatabaseUrl("https://firedemo-49b5d.firebaseio.com/")
                 .build();
-        FirebaseApp.initializeApp(this, options, "Mypoolin Morgan");
+        FirebaseApp.initializeApp(this, options, "Mypoolin <MERCHNAT-NAME>);
     }
 }
 ```
