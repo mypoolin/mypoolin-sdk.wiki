@@ -2,8 +2,8 @@
 
 
 
-## Step 1. Download Repo
-### Gradle
+### Step 1. Download Repository
+#### Gradle
 Add this line to your **project level** `build.gradle` file in your studio project
 > ```gradle
 > buildscript {
@@ -17,7 +17,7 @@ Add this line to your **module level** `build.gradle` file in your studio projec
 > ```gradle
 > compile 'com.mypoolin:sdk:2.1.2'
 > ```
-### Maven
+#### Maven
  > ```xml
  > <dependency>
  >     <groupId>com.mypoolin</groupId>
@@ -29,7 +29,7 @@ Add this line to your **module level** `build.gradle` file in your studio projec
 
 
 ### Requirements
-**SUPPORTED ANDROID API LEVEL**
+####**SUPPORTED ANDROID API LEVEL**
 + MinSDK = 17
 + Targeted = 26
 
