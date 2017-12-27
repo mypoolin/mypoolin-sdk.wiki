@@ -26,7 +26,30 @@ Add this line to your **module level** `build.gradle` file in your studio projec
  > </dependency>
  > ```
 
+### Step 2. Application Singleton
+```java
+public class MyApplication extends Application {
 
+    public static int initNetWork;
+    public static boolean LOOKING_FOR_PERMISSION = false;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        SharedPreferenceHelper.initSharedPreferenceHelper(this);
+        UiUtil.initLogos();
+
+        FirebaseOptions options = new FirebaseOptions.Builder()
+                .setApplicationId("1:388503048082:android:1f0ecfca2c24532a")
+                .setApiKey("AIzaSyBAYBLw5xWyJU_uSOIFHayRSpBduDw-2D0")
+                .setDatabaseUrl("https://firedemo-49b5d.firebaseio.com/")
+                .build();
+        FirebaseApp.initializeApp(this, options, "Mypoolin Morgan");
+    }
+}
+```
+
+***
 
 ### Requirements
 **SUPPORTED ANDROID API LEVEL**
