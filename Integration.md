@@ -2,7 +2,7 @@
 
 
 
-## Download
+## Step 1. Download Repo
 ### Gradle
 Add this line to your **project level** `build.gradle` file in your studio project
 > ```gradle
