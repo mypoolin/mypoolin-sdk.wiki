@@ -1,4 +1,4 @@
-### P2M Request Parameters
+### P2M Request Parameters [Pay][1-to-1]
 
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
