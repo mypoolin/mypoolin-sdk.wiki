@@ -8,7 +8,7 @@
 		- Pay
 		- Request
       - [Multi Pay]
-    - P2M
+    - [P2M](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments)
       - One-to-One
 		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-1-to-1) 
 		- Request
