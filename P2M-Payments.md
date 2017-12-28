@@ -55,6 +55,24 @@ bundle.putString("brandURI", uri.toString()); // for your brand image at SDK loa
 intent.putExtras(bundle);
 startActivityForResult(intent,<Your-int-request-code>);
 ``` 
+### Request Code [Pay] [P2M] [MULTIPAY] [1-to-n]
+For P2M Multipay 
+* create `RecipientDetails` objects (class availble in Mypoolin SDK) as described in the sample code snippet.
+> ```java
+> RecipientDetails recipient1 = new RecipientDetails();
+> recipient1.setAccountNumber("881001986433");
+> recipient1.setIfsc("DBSS0IN0811");
+> recipient1.setAmount("1.00");
+> recipientsDetail.add(recipient1);
+> ```
+* add it to the ArrayList of RecipientDetails objects.
+> ```java
+> ArrayList<RecipientDetails> recipientsDetail = new ArrayList<>();
+> ```
+* pass the serialized arraylist to the bundle
+> ```java
+> bundle.putSerializable("recipientsDetails", recipientsDetail);
+> ```
 
 ## Response
 ```java
