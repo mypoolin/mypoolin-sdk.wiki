@@ -163,3 +163,30 @@ Bundle{
 >  merchantOrderId => test;
 > }Bundle
 > ```
++ #### Cancelled Properly by user / Bank Side cancelled
+> ```java
+> Bundle{                                               	
+>  pgMeTrnRefNo => ;
+>  orderNo => 17365I17365I1488373224IU;
+>  status => MC07;
+>  payerVA => NA;
+>  add1 => ;
+>  add2 => ;
+>  add3 => ;
+>  add4 => ;
+>  add5 => ;
+>  add6 => ;
+>  add7 => ;
+>  add8 => ;
+>  add9 => NA;
+>  add10 => NA;
+>  refId => NA;
+>  approvalCode => NA;
+>  statusDesc => Cancel by user;
+>  txnAmount => 2;
+>  npciTxnId => NA;
+>  responsecode => NA;
+>  tranAuthdate => NA;
+>  merchantOrderId => test;
+> }Bundle
+> ```
