@@ -1,5 +1,27 @@
+## P2M Parameters
+| params |      type|  required| note/value|
+|:----------|:-------------:|------:| ------:|
+| merchantKey  | String  |  yes | 
+| merchantId  | String  |  yes | 
+| orderId  | String  |  yes |should be **unique** foreach transaction<br>and without special chars except **`\|`** |
+| description  | String  |  yes |
+| organizerName  | String  |  yes |
+| organizerMobile  | String  |  yes |
+| organizerEmail  | String  |  yes |
+| amount  | int   |  yes | MIN:2 <br>MAX: 100000 | 
+| paymentType  | String  |  yes |
+| recipientName  | String  |  yes | DO NOT CHANGE FOR P2M
+| recipientId  | String  |  yes | DO NOT CHANGE FOR P2M
+| recipientMobile  | String  |  yes | DO NOT CHANGE FOR P2M
+| recipientEmail  | String  |  yes | DO NOT CHANGE FOR P2M
+| recipientBankAccountNumber  | String  |  no|
+| recipientBankIFSC  | String  |  no|
+| recipientBankMMID  | String  |  no|
+| recipientAadharNo  | String  |  no|
+| requestType  | String  |  yes |	
+
 ## P2M Request Code [PAY]
-java
+##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
 Bundle bundle = new Bundle();
