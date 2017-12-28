@@ -102,3 +102,4 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
         }
     }
 ```
+>** NOTE** : You will receive your initiated `orderId` as in `merchantOrderId`
