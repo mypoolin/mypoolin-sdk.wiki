@@ -29,7 +29,7 @@ Bundle bundle = new Bundle();
 bundle.putString("merchantKey",<YOUR-MERCHANT-KEY>);//req
 bundle.putString("merchantId",<YOUR-MERCHANT-ID>);//req
 bundle.putString("orderId","<YOUR-ORDER-ID>");//req & should be unique for each transaction without special chars
-bundle.putString("description","Morgan Payments");//req
+bundle.putString("description",<MERCHANT-NAME> Payments");//req
 bundle.putString("organizerName","<SENDER-NAME>");//req
 bundle.putString("organizerMobile","<SENDER-MOBILE>"); //req
 bundle.putString("organizerEmail","<SENDER-EMAIL>"); //req
