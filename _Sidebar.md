@@ -1,18 +1,24 @@
-#### USAGE
-+ Payments
-  - P2P
-    - One-to-One
+#### Contents
++ [Home](https://github.com/mypoolin/mypoolin-sdk/wiki)
++ [Integration](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
++ Documentaion
+  - Payments
+    - P2P
+      - One-to-One
 		- Pay
 		- Request
-    - [Multi Pay]
-  - P2M
-    - One-to-One
+      - [Multi Pay]
+    - P2M
+      - One-to-One
 		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-1-to-1) 
 		- Request
-    - Multi Pay
+      - Multi Pay
 		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-multipay-1-to-n)
 		- Request
-+ Splitting
-  - Group
+   - Splitting
+      - Group
++ [Important Links](https://github.com/mypoolin/mypoolin-sdk/wiki/Important-Links)
++ [Sample APP]()
+
 
 
