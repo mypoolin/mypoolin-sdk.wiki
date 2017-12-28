@@ -4,7 +4,7 @@
 
 ### Step 1. Download Repository
 #### Gradle
-Add this line to your **project level** `build.gradle` file in your studio project
+Add this to your **project level** `build.gradle` file in your studio project
 > ```gradle
 > buildscript {
 >   repositories {
@@ -13,7 +13,7 @@ Add this line to your **project level** `build.gradle` file in your studio proje
 >}
 > ```
 
-Add this line to your **module level** `build.gradle` file in your studio project
+Add this to your **module level** `build.gradle` file in your studio project
 > ```gradle
 > compile 'com.mypoolin:sdk:2.1.2'
 > ```
