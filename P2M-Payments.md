@@ -135,7 +135,6 @@ Bundle{
 	tranAuthdate => 2017:09:04 05:22:55;
 	merchantOrderId => test;
 }Bundle
-
 ```
 * ###### User Back pressed/cancelled on Non-Fatal/Fatal errors
   * User Cancelled
@@ -146,7 +145,6 @@ Bundle{
 >  merchantOrderId => null;
 >  merchantOrderId => test;
 > }Bundle
-
 > ```
   * Exceptions
 > ```java
@@ -154,9 +152,7 @@ Bundle{
 >  status => F;
 >  statusDesc => org.json.JSONException: No value for error_codez;
 >  merchantOrderId => test;
-
 > }Bundle
-
 > ```
   * Transactional Errors
 > ```java
@@ -165,7 +161,5 @@ Bundle{
 >  statusDesc => Merchant is not allowed to make this type of transaction;
 >  error_code => ERR05;
 >  merchantOrderId => test;
-
 > }Bundle
-
 > ```
