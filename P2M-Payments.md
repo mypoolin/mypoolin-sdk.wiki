@@ -1,4 +1,4 @@
-### P2M Request Parameters [Pay][1-to-1]
+### Request Parameters [Pay] [P2M] [1-to-1]
 
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
@@ -21,7 +21,7 @@
 | recipientAadharNo  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes |	
 
-### Request Code [PAY] [P2M]
+### Request Code [Pay] [P2M] [1-to-1]
 ##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
