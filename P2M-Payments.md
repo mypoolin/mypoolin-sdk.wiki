@@ -1,4 +1,4 @@
-##P2M Request Code [PAY]
+## P2M Request Code [PAY]
 java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
@@ -28,4 +28,4 @@ bundle.putString("requestType",MypoolinConstants.PAY);//req
 //NOTE : type of payment PAY / REQUEST / UPI_REQUEST 
 intent.putExtras(bundle);
 startActivityForResult(intent,<Your-int-request-code>);
-```
+``` 
