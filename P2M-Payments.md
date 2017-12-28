@@ -15,19 +15,20 @@
 | recipientId  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientMobile  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientEmail  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientBankAccountNumber  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankIFSC  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankMMID  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
-| recipientAadharNo  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
-| requestType  | String  |  yes |	
+| recipientBankAccountNumber  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankIFSC  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
+| recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
+| requestType  | String  |  yes | **PAY**: Normal UPI Payment <br> **REQUEST**: Collect Request via Mypoolin [UPI payment via Mypoolin App (Merchant Section)]<br> **UPI_REQUEST**: Collect Request via UPI
+| brandURI | String | no | optional
 
 ### Request Code [Pay] [P2M] [1-to-1]
 ##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
 Bundle bundle = new Bundle();
-bundle.putString("merchantKey",<YOUR-MERCHANT-KEY>);//req
-bundle.putString("merchantId",<YOUR-MERCHANT-ID>);//req
+bundle.putString("merchantKey",<YOUR-P2M-MERCHANT-KEY>);//req
+bundle.putString("merchantId",<YOUR-P2M-MERCHANT-ID>);//req
 bundle.putString("orderId","<YOUR-ORDER-ID>");//req & should be unique for each transaction without special chars
 bundle.putString("description",<MERCHANT-NAME> Payments");//req
 bundle.putString("organizerName","<SENDER-NAME>");//req
@@ -49,6 +50,8 @@ bundle.putString("recipientAadharNo","");//Not for UPI Request
 //OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
 bundle.putString("requestType",MypoolinConstants.PAY);//req 
 //NOTE : type of payment PAY / REQUEST / UPI_REQUEST 
+Uri uri = Uri.parse("android.resource://" + getPackageName() + "/mipmap/ic_launcher");
+bundle.putString("brandURI", uri.toString()); // for your brand image at SDK loader
 intent.putExtras(bundle);
 startActivityForResult(intent,<Your-int-request-code>);
 ``` 
@@ -58,10 +61,10 @@ startActivityForResult(intent,<Your-int-request-code>);
 onActivityResult(int requestCode, int resultCode, Intent data){}
 ```
 
-|RESULT CODES|
-|:---|
-|RESULT_CANCELED|
-|RESULT_OK|
+| RESULT CODES| Status|
+|:---|:---:|
+|RESULT_CANCELED| failed|
+|RESULT_OK| success|
 
 ### Sample Response Code
 ```java
