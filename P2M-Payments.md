@@ -54,3 +54,51 @@ startActivityForResult(intent,<Your-int-request-code>);
 ``` 
 
 ## Response
+```java
+onActivityResult(int requestCode, int resultCode, Intent data){}
+```
+
+|RESULT CODES|
+|:---|
+|RESULT_CANCELED|
+|RESULT_OK|
+
+##Sample Response Code
+```android
+@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        switch (requestCode) {
+        case <your - request - code >:
+            if (resultCode == RESULT_CANCELED) {
+                Toast.makeText(MainActivity.this, "App: Failed", Toast.LENGTH_SHORT).show();
+            } else if (resultCode == RESULT_OK) {
+                if (data != null) {
+                    if (data.getExtras().getBoolean("success")) {
+                        data.getExtras().getString("response");
+                        Toast.makeText(MainActivity.this, data.getExtras().getString("response"), Toast.LENGTH_SHORT).show();
+                    }
+                    Toast.makeText(MainActivity.this, "App: success", Toast.LENGTH_SHORT).show();
+
+                    Bundle bundle = data.getExtras();
+                    String pgMeTrnRefNo = bundle.getString("pgMeTrnRefNo");
+                    String orderNo = bundle.getString("orderNo");
+                    String txnAmount = bundle.getString("txnAmount");
+                    String tranAuthdate = bundle.getString("tranAuthdate");
+                    String statusCode = bundle.getString("status");
+                    String statusDesc = bundle.getString("statusDesc");
+                    String responsecode = bundle.getString("responsecode");
+                    String approvalCode = bundle.getString("approvalCode");
+                    String payerVA = bundle.getString("payerVA");
+                    String npciTxnId = bundle.getString("npciTxnId");
+                    String refId = bundle.getString("refId");
+                    String payerAccountNo = bundle.getString("payerAccountNo");
+                    String payerIfsc = bundle.getString("payerIfsc");
+                    String payerAccName = bundle.getString("payerAccName");
+                    //… other values in bundle
+                }
+            }
+            break;
+        }
+    }
+```
