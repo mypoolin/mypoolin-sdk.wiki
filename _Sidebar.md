@@ -10,7 +10,7 @@
 		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-1-to-1) 
 		- Request
     - [Multi Pay]
-		- Pay
+		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-multipay-1-to-n)
 		- Request
 + Splitting
   - Group
