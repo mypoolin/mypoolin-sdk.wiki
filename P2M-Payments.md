@@ -1,6 +1,6 @@
-## P2M Parameters
+## P2M Request Parameters
 | params |      type|  required| note/value|
-|:----------|:-------------:|------:| ------:|
+|:----------|:-------------:|------:| :------|
 | merchantKey  | String  |  yes | 
 | merchantId  | String  |  yes | 
 | orderId  | String  |  yes |should be **unique** foreach transaction<br>and without special chars except **`\|`** |
@@ -14,13 +14,13 @@
 | recipientId  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientMobile  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientEmail  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientBankAccountNumber  | String  |  no|
-| recipientBankIFSC  | String  |  no|
-| recipientBankMMID  | String  |  no|
-| recipientAadharNo  | String  |  no|
+| recipientBankAccountNumber  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankIFSC  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankMMID  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
+| recipientAadharNo  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes |	
 
-## P2M Request Code [PAY]
+## Request Code [PAY] [P2M]
 ##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
@@ -51,3 +51,5 @@ bundle.putString("requestType",MypoolinConstants.PAY);//req
 intent.putExtras(bundle);
 startActivityForResult(intent,<Your-int-request-code>);
 ``` 
+
+## Response
