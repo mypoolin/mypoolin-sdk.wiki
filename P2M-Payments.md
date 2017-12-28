@@ -1,4 +1,4 @@
-## P2M Request Parameters
+### P2M Request Parameters
 
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
@@ -21,7 +21,7 @@
 | recipientAadharNo  | String  |  no| IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes |	
 
-## Request Code [PAY] [P2M]
+### Request Code [PAY] [P2M]
 ##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
@@ -63,7 +63,7 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |RESULT_CANCELED|
 |RESULT_OK|
 
-## Sample Response Code
+### Sample Response Code
 ```java
 @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -102,4 +102,51 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
         }
     }
 ```
->** NOTE** : You will receive your initiated `orderId` as in `merchantOrderId`
+> **NOTE** : You will receive your initiated `orderId` as in `merchantOrderId`
+
+#### Response Bundles
+* ###### Success
+```java
+Bundle{                                               
+	pgMeTrnRefNo => 41595697;
+	orderNo => 44688I44688I1504525973IU;
+	orders => [];
+	status => S;
+	payerVA => anaghvj@ybl;
+	payerIfsc => NA;
+	add1 => NA;
+	add2 => NA;
+	add3 => NA;
+	add4 => NA;
+	add5 => NA;
+	add6 => NA;
+	add7 => NA;
+	add8 => NA;
+	add9 => NA;
+	add10 => NA;
+	refId => 724717479385;
+	approvalCode => NA;
+	statusDesc => Transaction Collect request initiated successfully;
+	txnAmount => 2;
+	payerAccName => NA;
+	npciTxnId => YESB585CBEFEB5D640FDE05400144FF8F47;
+	responsecode => NA;
+	payerAccountNo => NA;
+	tranAuthdate => 2017:09:04 05:22:55;
+	merchantOrderId => test;
+}Bundle
+
+```
+* ###### User Back pressed/cancelled on Non-Fatal/Fatal errors
+  * User Cancelled
+```java
+Bundle{                                               	
+ status => F;
+ statusDesc => User Canceled;
+ merchantOrderId => null;
+ merchantOrderId => test;
+}Bundle
+
+```
+  * Exceptions
+  * Transactional Errors
