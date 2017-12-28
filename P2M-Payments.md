@@ -20,7 +20,7 @@
 | recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
 | recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes | **PAY**: Normal UPI Payment <br> **REQUEST**: Collect Request via Mypoolin [UPI payment via Mypoolin App (Merchant Section)]<br> **UPI_REQUEST**: Collect Request via UPI
-| brandURI | String | no | optional
+| brandURI | String | no | optional for your brand image to show in SDK
 
 ### Request Code [Pay] [P2M] [1-to-1]
 ##### java
