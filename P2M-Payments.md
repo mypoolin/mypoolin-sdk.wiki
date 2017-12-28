@@ -63,8 +63,8 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |RESULT_CANCELED|
 |RESULT_OK|
 
-##Sample Response Code
-```android
+## Sample Response Code
+```java
 @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
