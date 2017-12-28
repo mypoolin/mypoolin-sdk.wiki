@@ -1,4 +1,5 @@
 ## P2M Request Parameters
+
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
 | merchantKey  | String  |  yes | 
