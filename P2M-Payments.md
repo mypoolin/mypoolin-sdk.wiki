@@ -137,7 +137,7 @@ Bundle{
 }Bundle
 ```
 + ###### User Back pressed/cancelled on Non-Fatal/Fatal errors
-   - User Cancelled
+   - ###### User Cancelled
 > ```java
 > Bundle{                                               	
 >  status => F;
@@ -146,7 +146,7 @@ Bundle{
 >  merchantOrderId => test;
 > }Bundle
 > ```
-   - Exceptions
+   - ###### Exceptions
 > ```java
 > Bundle{                                               	
 >  status => F;
@@ -154,7 +154,7 @@ Bundle{
 >  merchantOrderId => test;
 > }Bundle
 > ```
-   - Transactional Errors
+   - ###### Transactional Errors
 > ```java
 > Bundle{                                               	
 >  status => F;
