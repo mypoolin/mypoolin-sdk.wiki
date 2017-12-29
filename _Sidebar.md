@@ -3,7 +3,7 @@
 + [Integration](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 + Documentaion
   - Payments
-    - P2P
+    - [P2P](https://github.com/mypoolin/mypoolin-sdk/wiki/P2P-Payments)
       - One-to-One
 		- Pay
 		- Request
