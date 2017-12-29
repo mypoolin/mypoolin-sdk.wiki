@@ -7,13 +7,17 @@ The apk built with code from this repository is published on the [Play Store](ht
 
 
 ## Features
-*  **1. P2P Payments**
-	* 1.1. Request
-		* 1.1.1 UPI
-		* 1.1.2 via Mypoolin App
-	* 1.2. Pay 
-		* 1.2.1 UPI
-		* 1.2.2 via Mypoolin App
-* **2. P2M Payments**
++  **1. P2P Payments**
+	- 1.1. Request
+		- 1.1.1 UPI
+		- 1.1.2 via Mypoolin App
+	- 1.2. Pay 
+		- 1.2.1 UPI
+		- 1.2.2 via Mypoolin App
++ **2. P2M Payments**
+	- One-to-One
+		- Pay 
+	- Multi Pay
+		- Pay
 
-* **3. Group Splitting**
++ **3. Group Splitting**
