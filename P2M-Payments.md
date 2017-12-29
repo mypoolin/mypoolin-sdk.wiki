@@ -9,8 +9,8 @@
 | organizerName  | String  |  yes |
 | organizerMobile  | String  |  yes |
 | organizerEmail  | String  |  yes |
-| amount  | int   |  yes | MIN:2 <br>MAX: 100000 | 
-| paymentType  | String  |  yes |
+| amount  | int   |  yes | MIN: 2 <br>MAX:  100000 | 
+| paymentType  | String  |  yes | `MypoolinConstants.P2M`
 | recipientName  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientId  | String  |  yes | DO NOT CHANGE FOR P2M
 | recipientMobile  | String  |  yes | DO NOT CHANGE FOR P2M
@@ -19,7 +19,7 @@
 | recipientBankIFSC  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
 | recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
 | recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
-| requestType  | String  |  yes | **PAY**: Normal UPI Payment <br> **REQUEST**: Collect Request via Mypoolin [UPI payment via Mypoolin App (Merchant Section)]<br> **UPI_REQUEST**: Collect Request via UPI
+| requestType  | String  |  yes | **PAY**: Normal UPI Payment
 | brandURI | String | no | optional for your brand image to show in SDK
 
 ### Request Code [Pay] [P2M] [1-to-1]
