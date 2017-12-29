@@ -1,4 +1,4 @@
-### Request Parameters [Pay] [P2P] [1-to-1]
+### Request Parameters [PAY/REQUEST/UPI_REQUEST][P2P] [1-to-1] [1-to-n]
 
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
