@@ -16,7 +16,7 @@
       - Multi Pay
 		- [Pay](https://github.com/mypoolin/mypoolin-sdk/wiki/P2M-Payments#request-code-pay-p2m-multipay-1-to-n)
    - Splitting
-      - Group
+      - [Group](https://github.com/mypoolin/mypoolin-sdk/wiki/Group-Splitting)
 + [Important Links](https://github.com/mypoolin/mypoolin-sdk/wiki/Important-Links)
 + [Sample APP]()
 
