@@ -127,7 +127,7 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 
 #### Response Bundles
 * ###### Success
-  ####### Sample Normal Response
+####### Sample Normal Response
 ```java
 Bundle{                                               
 	pgMeTrnRefNo => 41595697;
