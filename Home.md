@@ -5,6 +5,8 @@
 This repository demonstrates how to integrate Mypoolin's Android SDK.    
 The apk built with code from this repository is published on the [Play Store](https://play.google.com/store/apps/details?id=com.app.mypoolin).
 
+## Integration
+visit [Documentation](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 
 ## Features
 +  **1. P2P Payments**
