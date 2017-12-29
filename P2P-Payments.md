@@ -131,6 +131,7 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
                     String payerAccountNo = bundle.getString("payerAccountNo");
                     String payerIfsc = bundle.getString("payerIfsc");
                     String payerAccName = bundle.getString("payerAccName");
+                    String​ ​​orders ​=​ ​bundle.getString("orders"); 
                     //… other values in bundle
                 }
             }
