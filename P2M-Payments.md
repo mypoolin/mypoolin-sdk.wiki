@@ -127,6 +127,7 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 
 #### Response Bundles
 * ###### Success
+  ####### Sample Normal Response
 ```java
 Bundle{                                               
 	pgMeTrnRefNo => 41595697;
@@ -156,6 +157,75 @@ Bundle{
 	tranAuthdate => 2017:09:04 05:22:55;
 	merchantOrderId => test;
 }Bundle
+```
+###### Multipay Response
+
+**NOTE** : Orders Values will be in JSONArray :
+```json
+"orders": [
+    {
+      "accountNumber": "881001986433",
+      "amount": "1",
+      "ifsc": "DBSS0IN0811",
+      "order_id": "34430I34430I1491999174IU",
+      "queue_id": "QUEUEI881001986433I1492009402000IU"
+    },
+    {
+      "accountNumber": "9620276155",
+      "amount": "1",
+      "ifsc": "RATN0123456",
+      "order_id": "34430I34430I1491999174IU",
+      "queue_id": "QUEUEI9620276155I1492009402000IU"
+    }
+  ]
+```
+#### Sample Multipay Response
+```java
+Bundle{
+        pgMeTrnRefNo => 6165572;
+        orderNo => 17433I17433I1491639570IU;
+        orders => [
+        {
+        "accountNumber": "881001986433",
+        "amount": "1",
+        "ifsc": "DBSS0IN0811",
+        "order_id": "34430I34430I1491999174IU",
+        "queue_id": "QUEUEI881001986433I1492009402000IU"
+        },
+        {
+        "accountNumber": "9620276155",
+        "amount": "1",
+        "ifsc": "RATN0123456",
+        "order_id": "34430I34430I1491999174IU",
+        "queue_id": "QUEUEI9620276155I1492009402000IU"
+        }
+        ];
+        status => S;
+        payerVA => anaghvijay@yesbank;
+response=> txnId=17433I17433I1491639570IU&responseCode=00&ApprovalRefNo=218426&Status=S&txnRef=709813218426;
+        payerIfsc => BARB0VNKOTA;
+        add1 => NA;
+        add2 => NA;
+        add3 => NA;
+        add4 => NA;
+        add5 => NA;
+        add6 => NA;
+        add7 => NA;
+        add8 => NA;
+        add9 => NA;
+        add10 => NA;
+        refId => 709813218426;
+        approvalCode => 218426;
+        statusDesc => Transaction Success;
+        txnAmount => 2.00;
+        payerAccName => Anagh Vijay;
+        npciTxnId => YESB4CA4668890E13622E0538B24000A088;
+        responsecode => 00;
+        payerAccountNo => XXXXXX6144;
+        tranAuthdate => 2017:04:08 01:49:51;
+        merchantOrderId => test;
+}Bundle
+
 ```
 + ###### User Back pressed/cancelled on Non-Fatal/Fatal errors
    - ###### User Cancelled
