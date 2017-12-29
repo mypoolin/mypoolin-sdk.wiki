@@ -1,1 +1,228 @@
-P2P Payments
+### Request Parameters [Pay] [P2P] [1-to-1]
+
+| params |      type|  required| note/value|
+|:----------|:-------------:|------:| :------|
+| merchantKey  | String  |  yes | 
+| merchantId  | String  |  yes | 
+| orderId  | String  |  yes |should be **unique** foreach transaction<br>and without special chars except **`\|`** |
+| description  | String  |  yes |
+| organizerName  | String  |  yes |
+| organizerMobile  | String  |  yes |
+| organizerEmail  | String  |  yes |
+| amount  | int   |  yes | MIN:2 <br>MAX: 100000 | 
+| paymentType  | String  |  yes | P2P
+| recipientName  | String  |  yes | 
+| recipientId  | String  |  yes | 
+| recipientMobile  | String  |  yes | 
+| recipientEmail  | String  |  yes | 
+| recipientBankAccountNumber  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankIFSC  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
+| recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
+| requestType  | String  |  yes | **PAY**: Normal UPI Payment <br> **REQUEST**: Collect Request via Mypoolin [UPI payment via Mypoolin App (Merchant Section)]<br> **UPI_REQUEST**: Collect Request via UPI
+| brandURI | String | no | optional for your brand image to show in SDK
+| recipientsDetails | Serializable | no | optional, for Multipay
+
+### Request Code [Pay] [P2P] [1-to-1]
+##### java
+```java
+Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
+Bundle bundle = new Bundle();
+bundle.putString("merchantKey",<YOUR-P2P-MERCHANT-KEY>);//req
+bundle.putString("merchantId",<YOUR-P2P-MERCHANT-ID>);//req
+bundle.putString("orderId","<YOUR-ORDER-ID>");//req & should be unique for each transaction without special chars
+bundle.putString("description",<MERCHANT-NAME> Payments");//req
+bundle.putString("organizerName","<SENDER-NAME>");//req
+bundle.putString("organizerMobile","<SENDER-MOBILE>"); //req
+bundle.putString("organizerEmail","<SENDER-EMAIL>"); //req
+bundle.putString("amount","<AMOUNT TO PAY>"); // int VALUE MIN 2 || MAX 100000 //req 
+bundle.putString("paymentType",MypoolinConstants.P2P);//req 
+bundle.putString("recipientName", "<RECIPIENT-NAME>");//req 
+bundle.putString("recipientId", "<RECIPIENT-VPA>");//req 
+bundle.putString("recipientMobile", "<RECIPIENT-MOBILE>");//req  
+bundle.putString("recipientEmail", "<RECIPIENT-EMAIL>"); //req 
+bundle.putString("recipientBankAccountNumber","");//Not for UPI Request
+//OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+bundle.putString("recipientBankIFSC","");  //Not for UPI Request
+//OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+bundle.putString("recipientBankMMID","");//Not for UPI Request
+//OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+bundle.putString("recipientAadharNo","");//Not for UPI Request
+//OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+bundle.putString("requestType",MypoolinConstants.PAY);//req 
+//NOTE : type of payment PAY / REQUEST / UPI_REQUEST 
+Uri uri = Uri.parse("android.resource://" + getPackageName() + "/mipmap/ic_launcher");
+bundle.putString("brandURI", uri.toString()); // for your brand image at SDK loader
+intent.putExtras(bundle);
+startActivityForResult(intent,<Your-int-request-code>);
+``` 
+### Request Code [Pay] [P2P] [MULTIPAY] [1-to-n]
+For P2P Multipay 
+* create `RecipientDetails` objects (class availble in Mypoolin SDK) as described in the sample code snippet.
+> ```java
+> RecipientDetails recipient1 = new RecipientDetails();
+> recipient1.setAccountNumber("881001986433");
+> recipient1.setIfsc("DBSS0IN0811");
+> recipient1.setAmount("1.00");
+> recipientsDetail.add(recipient1);
+> ```
+* add it to the ArrayList of RecipientDetails objects.
+> ```java
+> ArrayList<RecipientDetails> recipientsDetail = new ArrayList<>();
+> ```
+* pass the serialized arraylist to the bundle
+> ```java
+> bundle.putSerializable("recipientsDetails", recipientsDetail);
+> ```
+
+### Request Code [UPI Request] [P2P] [1-to-1]
+For UPI P2P REQUEST
+Use the `MypoolinConstants.UPI_REQUEST` in `requestType`
+
+```java
+bundle.putString("requestType",MypoolinConstants.UPI_REQUEST);
+``` 
+### Request Code [Request] [P2P] [1-to-1]
+For P2P REQUEST on Mypoolin App
+Use the `MypoolinConstants.REQUEST` in `requestType`
+
+```java
+bundle.putString("requestType",MypoolinConstants.REQUEST);
+```
+## Response
+```java
+onActivityResult(int requestCode, int resultCode, Intent data){}
+```
+
+| RESULT CODES| Status|
+|:---|:---:|
+|RESULT_CANCELED| failed|
+|RESULT_OK| success|
+
+### Sample Response Code
+```java
+@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        switch (requestCode) {
+        case <your - request - code >:
+            if (resultCode == RESULT_CANCELED) {
+                Toast.makeText(MainActivity.this, "App: Failed", Toast.LENGTH_SHORT).show();
+            } else if (resultCode == RESULT_OK) {
+                if (data != null) {
+                    if (data.getExtras().getBoolean("success")) {
+                        data.getExtras().getString("response");
+                        Toast.makeText(MainActivity.this, data.getExtras().getString("response"), Toast.LENGTH_SHORT).show();
+                    }
+                    Toast.makeText(MainActivity.this, "App: success", Toast.LENGTH_SHORT).show();
+
+                    Bundle bundle = data.getExtras();
+                    String pgMeTrnRefNo = bundle.getString("pgMeTrnRefNo");
+                    String orderNo = bundle.getString("orderNo");
+                    String txnAmount = bundle.getString("txnAmount");
+                    String tranAuthdate = bundle.getString("tranAuthdate");
+                    String statusCode = bundle.getString("status");
+                    String statusDesc = bundle.getString("statusDesc");
+                    String responsecode = bundle.getString("responsecode");
+                    String approvalCode = bundle.getString("approvalCode");
+                    String payerVA = bundle.getString("payerVA");
+                    String npciTxnId = bundle.getString("npciTxnId");
+                    String refId = bundle.getString("refId");
+                    String payerAccountNo = bundle.getString("payerAccountNo");
+                    String payerIfsc = bundle.getString("payerIfsc");
+                    String payerAccName = bundle.getString("payerAccName");
+                    //… other values in bundle
+                }
+            }
+            break;
+        }
+    }
+```
+> **NOTE** : You will receive your initiated `orderId` as in `merchantOrderId`
+
+#### Response Bundles
+* ###### Success
+```java
+Bundle{                                               
+	pgMeTrnRefNo => 41595697;
+	orderNo => 44688I44688I1504525973IU;
+	orders => [];
+	status => S;
+	payerVA => anaghvj@ybl;
+	payerIfsc => NA;
+	add1 => NA;
+	add2 => NA;
+	add3 => NA;
+	add4 => NA;
+	add5 => NA;
+	add6 => NA;
+	add7 => NA;
+	add8 => NA;
+	add9 => NA;
+	add10 => NA;
+	refId => 724717479385;
+	approvalCode => NA;
+	statusDesc => Transaction Collect request initiated successfully;
+	txnAmount => 2;
+	payerAccName => NA;
+	npciTxnId => YESB585CBEFEB5D640FDE05400144FF8F47;
+	responsecode => NA;
+	payerAccountNo => NA;
+	tranAuthdate => 2017:09:04 05:22:55;
+	merchantOrderId => test;
+}Bundle
+```
++ ###### User Back pressed/cancelled on Non-Fatal/Fatal errors
+   - ###### User Cancelled
+> ```java
+> Bundle{                                               	
+>  status => F;
+>  statusDesc => User Canceled;
+>  merchantOrderId => null;
+>  merchantOrderId => test;
+> }Bundle
+> ```
+   - ###### Exceptions
+> ```java
+> Bundle{                                               	
+>  status => F;
+>  statusDesc => org.json.JSONException: No value for error_codez;
+>  merchantOrderId => test;
+> }Bundle
+> ```
+   - ###### Transactional Errors
+> ```java
+> Bundle{                                               	
+>  status => F;
+>  statusDesc => Merchant is not allowed to make this type of transaction;
+>  error_code => ERR05;
+>  merchantOrderId => test;
+> }Bundle
+> ```
++ #### Cancelled Properly by user / Bank Side cancelled
+> ```java
+> Bundle{                                               	
+>  pgMeTrnRefNo => ;
+>  orderNo => 17365I17365I1488373224IU;
+>  status => MC07;
+>  payerVA => NA;
+>  add1 => ;
+>  add2 => ;
+>  add3 => ;
+>  add4 => ;
+>  add5 => ;
+>  add6 => ;
+>  add7 => ;
+>  add8 => ;
+>  add9 => NA;
+>  add10 => NA;
+>  refId => NA;
+>  approvalCode => NA;
+>  statusDesc => Cancel by user;
+>  txnAmount => 2;
+>  npciTxnId => NA;
+>  responsecode => NA;
+>  tranAuthdate => NA;
+>  merchantOrderId => test;
+> }Bundle
+> ```
