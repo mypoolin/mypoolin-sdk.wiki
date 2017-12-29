@@ -60,8 +60,8 @@ For P2M Multipay
 * create `RecipientDetails` objects (class availble in Mypoolin SDK) as described in the sample code snippet.
 > ```java
 > RecipientDetails recipient1 = new RecipientDetails();
-> recipient1.setAccountNumber("881001986433");
-> recipient1.setIfsc("DBSS0IN0811");
+> recipient1.setAccountNumber("");
+> recipient1.setIfsc("");
 > recipient1.setAmount("1.00");
 > recipientsDetail.add(recipient1);
 > ```
