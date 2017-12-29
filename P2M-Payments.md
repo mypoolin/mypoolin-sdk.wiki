@@ -1,4 +1,4 @@
-### Request Parameters [Pay] [P2M] [1-to-1]
+### Request Parameters [Pay] [P2M] [1-to-1] [1-to-n]
 
 | params |      type|  required| note/value|
 |:----------|:-------------:|------:| :------|
@@ -21,7 +21,7 @@
 | recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes | **PAY**: Normal UPI Payment
 | brandURI | String | no | optional for your brand image to show in SDK
-
+| recipientsDetails | Serializable | no | optional, for Multipay
 ### Request Code [Pay] [P2M] [1-to-1]
 ##### java
 ```java
