@@ -56,7 +56,7 @@ public class MyApplication extends Application {
 + MinSDK = 17
 + Targeted = 26
 
-### General Issues
+### Troubleshooting
 + Experiencing issues while using AAPT2 at build with Studio 3.+
 > If you are using the new gradle version/studio i.e. v4.1+ / 3.0.0 
 > Issue can be resolved by setting the by setting `android.enableAapt2=false` in your `gradle.properties` file and restarting the Gradle daemon by running `./gradlew --stop` from the command line.
