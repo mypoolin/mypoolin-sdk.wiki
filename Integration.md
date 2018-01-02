@@ -17,6 +17,7 @@ Add this to your **module level** `build.gradle` file in your studio project
 > ```gradle
 > compile 'com.mypoolin:sdk:2.1.2'
 > ```
+Or
 #### Maven
  > ```xml
  > <dependency>
