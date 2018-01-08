@@ -1,6 +1,7 @@
 ###  Introduction
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.mypoolin/sdk/badge.svg?style=plastic)](https://maven-badges.herokuapp.com/maven-central/com.mypoolin/sdk)
+[![Mypoolin SDK ](https://img.shields.io/badge/sdk-Mypoolin%20SDK-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
+[![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk/maven-metadata.xml.svg?style=flat-square)]()
 
 The Mypoolin Developer Documentation is the primary resource for all Mypoolin android sdk integration related information.
 Mypoolin provides a cashless and seamless payment experience to customers. 
