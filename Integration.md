@@ -57,6 +57,9 @@ public class MyApplication extends Application {
 + MinSDK = 17
 + Targeted = 26
 
+### Cordova Builds (Android)
++ Please follow this [guide](https://ourcodeworld.com/articles/read/135/how-to-add-a-dependency-maven-or-jcenter-to-an-android-cordova-plugin) 
+
 ### Troubleshooting
 + Experiencing issues while using AAPT2 at build with Studio 3.+
 > If you are using the new gradle version/studio i.e. v4.1+ / 3.0.0 
