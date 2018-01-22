@@ -2,6 +2,7 @@
 + [Home](https://github.com/mypoolin/mypoolin-sdk/wiki)
 + [Integration](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 + Documentaion
+  - [Registration](https://github.com/mypoolin/mypoolin-sdk/wiki/UPI-Registration)
   - Payments
     - [P2P](https://github.com/mypoolin/mypoolin-sdk/wiki/P2P-Payments)
       - One-to-One
