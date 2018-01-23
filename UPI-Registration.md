@@ -1,5 +1,6 @@
-### Registration Request
+## (OPTIONAL) As this is already integrated into the payment flow
 
+### Registration Request 
 ```java
         Intent i = new Intent(<YOUR-CONTEXT>, UPIRegisterActivity.class);
         Bundle bundle = new Bundle();
