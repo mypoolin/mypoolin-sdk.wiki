@@ -15,7 +15,7 @@ Add this to your **project level** `build.gradle` file in your studio project
 
 Add this to your **module level** `build.gradle` file in your studio project
 > ```gradle
-> compile 'com.mypoolin:sdk:2.1.3'
+> compile 'com.mypoolin:sdk:2.1.4'
 > ```
 Or
 #### Maven
@@ -23,7 +23,7 @@ Or
  > <dependency>
  >     <groupId>com.mypoolin</groupId>
  >     <artifactId>sdk</artifactId>
- >     <version>2.1.3</version>
+ >     <version>2.1.4</version>
  > </dependency>
  > ```
 
