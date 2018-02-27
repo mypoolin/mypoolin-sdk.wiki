@@ -39,13 +39,13 @@ public class MyApplication extends Application {
         super.onCreate();
         SharedPreferenceHelper.initSharedPreferenceHelper(this);
         UiUtil.initLogos();
-
+/* This will be Optional
         FirebaseOptions options = new FirebaseOptions.Builder()
                 .setApplicationId("<SHARED FIREBASE APPLICATION ID>)
                 .setApiKey("<SHARED FIREBASE API KEY>)
                 .setDatabaseUrl("<SHARED FIREBASE DB URL>)
                 .build();
-        FirebaseApp.initializeApp(this, options, "Mypoolin <MERCHNAT-NAME>);
+        FirebaseApp.initializeApp(this, options, "Mypoolin <MERCHNAT-NAME>);*/
     }
 }
 ```
