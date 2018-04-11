@@ -68,3 +68,14 @@ public class MyApplication extends Application {
 For more info refer: 
 [About Android Plugin for Gradle 3.0.0](https://developer.android.com/studio/build/gradle-plugin-3-0-0.html)
 
++ It's possible that SDK and the Host app specify common dependencies, which might result in compile failure on the grounds of class duplication. In such cases specify resolutionStrategy on your App's build.gradle as follows:
+
+```groovy //noinspection GroovyAssignabilityCheck
+configurations.all {
+    resolutionStrategy {
+        force <path to your version of conflicting library - 1>
+        force <path to your version of conflicting library - 2>
+        ...
+    }
+}
+````
