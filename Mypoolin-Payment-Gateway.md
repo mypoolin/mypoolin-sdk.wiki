@@ -51,11 +51,29 @@ Or
  pgIntent.putExtras(pgBundle);
  startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
 ```
+## Callback URL
+The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - `admin@mypoolin.com` and we will configure it for you.
+
+The returning checksum is calculated by using username|order_id|merchant_txn_id|status|secret and then creating a hash with `sha512` algorithm.
 
 ## Response
+| Response Parameters| Type | Mandatory |
+|:---|:---:|:---:|
+| `"merchant_name"` | String| yes
+| `"order_id"` |String| yes
+| `"merchant_txn_id"` |String| yes
+| `"status"` |String| yes
+| `"payment_mode"` |String| yes
+| `"checksum"` |String| yes
+| `"amount"` |String| yes
+| `"commission"` |String| yes
+| `"channel"` |String| yes
+
+Response parms will be recived in the `onActivityResult` `Intent` Bundle
 ```java
 onActivityResult(int requestCode, int resultCode, Intent data){}
 ```
+
 
 | RESULT CODES| Status|
 |:---|:---:|
@@ -66,6 +84,11 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |:---|:---:|:---:|
 |COMPLETED| Success| Success
 |PENDING | |
+|ABORTED | |
+|FAILED  | |(for cases where there is error in creation)
+|RETRIED | | (for cases where same merchant_txn_id is passed)
+|DECLINED | |
+|SETTLED | |
 
 
 ## `Status` for `RESULT_CANCELLED`
