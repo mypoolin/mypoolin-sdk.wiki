@@ -1,6 +1,6 @@
 # Introduction
 This is the documentation for integrating WibmoPay payment gateway on your Android app.
-
+# Integration
 ## **Mypoolin PG Integration Steps in Android Studio**
 ### Step 1. Download Repository
 #### Gradle
@@ -26,4 +26,51 @@ Or
  >     <version>0.0.1</version>
  > </dependency>
  > ```
+---
+## Request Code [JAVA]
+```java
+ Bundle pgBundle = new Bundle();
+ pgBundle.putString("merchantName", <YOUR-MERCHANT-ID>); //req
+ pgBundle.putString("merchantAmount", "1"); // int values //req
+ pgBundle.putString("merchantTxnId", <UNIQUE-TRANSACTION-ID>);//req
+ pgBundle.putString("merchantKey", <YOUR-MERCHANT-KEY>); //req
+ pgBundle.putString("payerName", ""); // optional
+ pgBundle.putString("payerMobileNo", ""); // optional
+ pgBundle.putString("merchantMessage", "");// optional
+ pgBundle.putString("payerEmailId", ""); // optional
+ pgBundle.putString("merchantPaymentOption", "paytm,mobikwik,upi,cards"); // optional 
+ // comma seprated values to enable mode of payments
+ //ALLOWED options are 
+ /*paytm,
+ mobikwik,
+ upi,
+ cards*/
+ pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, "https://pgupi.mypoolin.com/callback"); //req
+
+ Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
+ pgIntent.putExtras(pgBundle);
+ startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
+```
+
+## Response
+```java
+onActivityResult(int requestCode, int resultCode, Intent data){}
+```
+
+| RESULT CODES| Status|
+|:---|:---:|
+|RESULT_CANCELED| failed|
+|RESULT_OK| success|
+## Result Code for `RESULT_OK`
+| RESULT CODES| Status| Description|
+|:---|:---:|:---:|
+|S| Success| Success
+| | |
+
+
+## Result Code for `RESULT_CANCELLED`
+| RESULT CODES| Status| Description|
+|:---|:---:|:---:|
+|MC05| Cancelled By User| If txn Cancelled by User or backpressed
+|MC07| Technical Error| Some Request param issue either in validation or not passed. check Studio Logs
 
