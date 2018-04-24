@@ -5,23 +5,23 @@
 | merchantKey  | String  |  yes | 
 | merchantId  | String  |  yes | 
 | orderId  | String  |  yes |should be **unique** foreach transaction<br>and without special chars except **`\|`** |
-| description  | String  |  yes |
-| organizerName  | String  |  yes |
-| organizerMobile  | String  |  yes |
-| organizerEmail  | String  |  yes |
+| description  | String  |  optional |
+| organizerName  | String  |  optional |
+| organizerMobile  | String  |  optional |
+| organizerEmail  | String  |  optional |
 | amount  | int   |  yes | MIN: 2 <br>MAX:  100000 | 
 | paymentType  | String  |  yes | `MypoolinConstants.P2M`
-| recipientName  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientId  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientMobile  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientEmail  | String  |  yes | DO NOT CHANGE FOR P2M
-| recipientBankAccountNumber  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankIFSC  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
-| recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
+| recipientName  | String  |  optional | DO NOT CHANGE FOR P2M
+| recipientId  | String  |  optional | DO NOT CHANGE FOR P2M
+| recipientMobile  | String  |  optional | DO NOT CHANGE FOR P2M
+| recipientEmail  | String  |  optional | DO NOT CHANGE FOR P2M
+| recipientBankAccountNumber  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankIFSC  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankMMID  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
+| recipientAadharNo  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes | **PAY**: Normal UPI Payment
-| brandURI | String | no | optional for your brand image to show in SDK
-| recipientsDetails | Serializable | no | optional, for Multipay
+| brandURI | String | optional | optional for your brand image to show in SDK
+| recipientsDetails | Serializable | optional | optional, for Multipay
 ### Request Code [Pay] [P2M] [1-to-1]
 ##### java
 ```java
