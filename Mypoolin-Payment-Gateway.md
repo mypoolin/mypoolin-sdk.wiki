@@ -45,8 +45,9 @@ Or
  mobikwik,
  upi,
  cards*/
- pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, "https://pgupi.mypoolin.com/callback"); //req
-
+ pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, ""); //req  //dummy url  
+ // https://pgupi.mypoolin.com/callback
+ pgBundle.putBoolean(SDKConstants.KEY_TEST, false); // for switching test& production
  Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
  pgIntent.putExtras(pgBundle);
  startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
@@ -54,7 +55,7 @@ Or
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - `admin@mypoolin.com` and we will configure it for you.
 
-The returning checksum is calculated by using username|order_id|merchant_txn_id|status|secret and then creating a hash with `sha512` algorithm.
+The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
 
 ## Response
 | Response Parameters| Type | Mandatory |
@@ -69,7 +70,7 @@ The returning checksum is calculated by using username|order_id|merchant_txn_id|
 | `"commission"` |String| yes
 | `"channel"` |String| yes
 
-Response parms will be recived in the `onActivityResult` `Intent` Bundle
+Response parms will be received in the `onActivityResult` `Intent` Bundle
 ```java
 onActivityResult(int requestCode, int resultCode, Intent data){}
 ```
@@ -97,3 +98,23 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |MC05| Cancelled By User| If txn Cancelled by User or backpressed
 |MC07| Technical Error| Some Request param issue either in validation or not passed. check Studio Logs
 
+### Sample Response [java]
+```java
+@Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        switch (requestCode) {
+        case <your - request - code >:
+            if (resultCode == RESULT_CANCELED) {
+                Toast.makeText(MainActivity.this, "App: Failed", Toast.LENGTH_SHORT).show();
+            } else if (resultCode == RESULT_OK) {
+                if (data != null) {
+                    Bundle bundle = data.getExtras();
+                    String statusCode = bundle.getString("status");
+                    //… other values in bundle mentioned in table in Documentation
+                }
+            }
+            break;
+        }
+    }
+```
