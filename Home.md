@@ -3,13 +3,20 @@
 [![Mypoolin SDK ](https://img.shields.io/badge/sdk-Mypoolin%20SDK-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 [![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk/maven-metadata.xml.svg?style=flat-square)]()
 
+[![Mypoolin PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+[![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk-pg-lite/maven-metadata.xml.svg?style=flat-square)]()
+
+
 The Mypoolin Developer Documentation is the primary resource for all Mypoolin android sdk integration related information.
 Mypoolin provides a cashless and seamless payment experience to customers. 
 
 To register as a merchant on Mypoolin, please visit [here](https://mypoolin.com/api.html) or fill this [link](https://mypoolin.typeform.com/to/P0F5KJ).
 
 ## Integration
-visit [Documentation](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
+visit 
++ [Documentation UPI SDK](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
++ [Documentation PG SDK (Wibmo Pay)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+
 
 ## Features
 +  **1. P2P Payments**
@@ -26,3 +33,12 @@ visit [Documentation](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 		- Pay
 
 + **3. Group Splitting**
++ **4. Payment Gateway**
+	- 4.1. UPI
+	- 4.2. Cards (CC/DC)
+	- 4.3. Wallets
+	   - 4.3.1 Mobikwik
+	   - 4.3.1 Paytm
+	- 4.4 Netbanking (coming soon)
+
+
