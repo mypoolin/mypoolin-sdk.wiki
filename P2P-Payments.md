@@ -5,42 +5,44 @@
 | merchantKey  | String  |  yes | 
 | merchantId  | String  |  yes | 
 | orderId  | String  |  yes |should be **unique** foreach transaction<br>and without special chars except **`\|`** |
-| description  | String  |  yes |
-| organizerName  | String  |  yes |
-| organizerMobile  | String  |  yes |
-| organizerEmail  | String  |  yes |
+| description  | String  |  optional |
+| organizerName  | String  |  optional |
+| organizerMobile  | String  |  optional |
+| organizerEmail  | String  |  optional |
 | amount  | int   |  yes | MIN:2 <br>MAX: 100000 | 
 | paymentType  | String  |  yes | P2P
 | recipientName  | String  |  yes | 
-| recipientId  | String  |  yes | 
-| recipientMobile  | String  |  yes | 
-| recipientEmail  | String  |  yes | 
-| recipientBankAccountNumber  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankIFSC  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-| recipientBankMMID  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
-| recipientAadharNo  | String  |  no| optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
+| recipientId  | String  |  optional | if providing Account/IFSC instead of user UPI Address
+| recipientMobile  | String  |  optional | 
+| recipientEmail  | String  |  optional | 
+| recipientBankAccountNumber  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankIFSC  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
+| recipientBankMMID  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC NOT KNOWN
+| recipientAadharNo  | String  |  optional | optional IF RECEIPIENT VIRTUAL ADDRESS or Bank ACC & IFSC & MMID NOT KNOWN
 | requestType  | String  |  yes | **PAY**: Normal UPI Payment <br> **REQUEST**: Collect Request via Mypoolin [UPI payment via Mypoolin App (Merchant Section)]<br> **UPI_REQUEST**: Collect Request via UPI
-| brandURI | String | no | optional for your brand image to show in SDK
-| recipientsDetails | Serializable | no | optional, for Multipay
+| brandURI | String | optional | optional for your brand image to show in SDK
+| recipientsDetails | Serializable | optional | optional, for Multipay
 
 ### Request Code [Pay] [P2P] [1-to-1]
 ##### java
 ```java
 Intent intent = new Intent(MainActivity.this, MypoolinOrder.class);
 Bundle bundle = new Bundle();
-bundle.putString("merchantKey",<YOUR-P2P-MERCHANT-KEY>);//req
-bundle.putString("merchantId",<YOUR-P2P-MERCHANT-ID>);//req
+/**CHECK PARAMS TABLE FOR OPTIONAL VALUES**/
+/**OPTIONAL PARAMS SHOULD BE PASSED AS BLANK ELSE YOU WILL GET NULL POINTER EXCEPTION**/
+bundle.putString("merchantKey",<YOUR-P2P-MERCHANT-KEY>);
+bundle.putString("merchantId",<YOUR-P2P-MERCHANT-ID>);
 bundle.putString("orderId","<YOUR-ORDER-ID>");//req & should be unique for each transaction without special chars
-bundle.putString("description",<MERCHANT-NAME> Payments");//req
-bundle.putString("organizerName","<SENDER-NAME>");//req
-bundle.putString("organizerMobile","<SENDER-MOBILE>"); //req
-bundle.putString("organizerEmail","<SENDER-EMAIL>"); //req
+bundle.putString("description",<MERCHANT-NAME> Payments");
+bundle.putString("organizerName","<SENDER-NAME>");
+bundle.putString("organizerMobile","<SENDER-MOBILE>");
+bundle.putString("organizerEmail","<SENDER-EMAIL>");
 bundle.putString("amount","<AMOUNT TO PAY>"); // int VALUE MIN 2 || MAX 100000 //req 
-bundle.putString("paymentType",MypoolinConstants.P2P);//req 
-bundle.putString("recipientName", "<RECIPIENT-NAME>");//req 
-bundle.putString("recipientId", "<RECIPIENT-VPA>");//req 
-bundle.putString("recipientMobile", "<RECIPIENT-MOBILE>");//req  
-bundle.putString("recipientEmail", "<RECIPIENT-EMAIL>"); //req 
+bundle.putString("paymentType",MypoolinConstants.P2P);
+bundle.putString("recipientName", "<RECIPIENT-NAME>");
+bundle.putString("recipientId", "<RECIPIENT-VPA>");
+bundle.putString("recipientMobile", "<RECIPIENT-MOBILE>");
+bundle.putString("recipientEmail", "<RECIPIENT-EMAIL>");
 bundle.putString("recipientBankAccountNumber","");//Not for UPI Request
 //OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
 bundle.putString("recipientBankIFSC","");  //Not for UPI Request
@@ -49,9 +51,10 @@ bundle.putString("recipientBankMMID","");//Not for UPI Request
 //OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
 bundle.putString("recipientAadharNo","");//Not for UPI Request
 //OPTIONAL IF RECEIPIENT VIRTUAL ADDRESS NOT KNOWN
-bundle.putString("requestType",MypoolinConstants.PAY);//req 
+bundle.putString("requestType",MypoolinConstants.PAY);
 //NOTE : type of payment PAY / REQUEST / UPI_REQUEST 
 Uri uri = Uri.parse("android.resource://" + getPackageName() + "/mipmap/ic_launcher");
+// Provide any brand image URI above. URLs also works here. 
 bundle.putString("brandURI", uri.toString()); // for your brand image at SDK loader
 intent.putExtras(bundle);
 startActivityForResult(intent,<Your-int-request-code>);
