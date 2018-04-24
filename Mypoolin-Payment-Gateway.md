@@ -7,8 +7,8 @@ Features
 + UPI
 + Cards
 + Wallets
- - Paytm
- - Mobikwik
+   - Paytm
+   - Mobikwik
 
 # Integration
 ## **Mypoolin PG Integration Steps in Android Studio**
