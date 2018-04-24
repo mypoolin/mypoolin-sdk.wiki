@@ -38,6 +38,19 @@ Or
  > ```
 ---
 ## Request Code [JAVA]
+| Request Parameters| Type | Mandatory |
+|:---|:---:|:---:|
+| `"merchantName"`|String | Yes
+| `"merchantAmount"`|String | Yes
+| `"merchantTxnId"`|String | Yes
+| `"merchantKey"`|String | Yes
+| `"payerName"`|String | No
+| `"payerMobileNo"`|String | No
+| `"merchantMessage"`|String | No
+| `"payerEmailId"`|String | No
+| `"merchantPaymentOption"`|String | No
+| `"callbackurl"`|String | Yes
+
 ```java
  Bundle pgBundle = new Bundle();
  pgBundle.putString("merchantName", <YOUR-MERCHANT-ID>); //req
