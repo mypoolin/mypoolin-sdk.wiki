@@ -61,15 +61,15 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |:---|:---:|
 |RESULT_CANCELED| failed|
 |RESULT_OK| success|
-## Result Code for `RESULT_OK`
-| RESULT CODES| Status| Description|
+## `Status` Code for `RESULT_OK`
+| STATUS CODES| Status| Description|
 |:---|:---:|:---:|
-|S| Success| Success
-| | |
+|COMPLETED| Success| Success
+|PENDING | |
 
 
-## Result Code for `RESULT_CANCELLED`
-| RESULT CODES| Status| Description|
+## `Status` for `RESULT_CANCELLED`
+| Status Codes| Status| Description|
 |:---|:---:|:---:|
 |MC05| Cancelled By User| If txn Cancelled by User or backpressed
 |MC07| Technical Error| Some Request param issue either in validation or not passed. check Studio Logs
