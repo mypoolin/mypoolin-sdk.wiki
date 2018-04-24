@@ -11,7 +11,7 @@
 | organizerEmail  | String  |  optional |
 | amount  | int   |  yes | MIN:2 <br>MAX: 100000 | 
 | paymentType  | String  |  yes | P2P
-| recipientName  | String  |  yes | 
+| recipientName  | String  |  optional | 
 | recipientId  | String  |  optional | if providing Account/IFSC instead of user UPI Address
 | recipientMobile  | String  |  optional | 
 | recipientEmail  | String  |  optional | 
