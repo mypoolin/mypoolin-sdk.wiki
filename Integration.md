@@ -65,6 +65,9 @@ public class MyApplication extends Application {
 > If you are using the new gradle version/studio i.e. v4.1+ / 3.0.0 
 > Issue can be resolved by setting the by setting `android.enableAapt2=false` in your `gradle.properties` file and restarting the Gradle daemon by running `./gradlew --stop` from the command line.
 
+```
+android.content.res.Resources$NotFoundException: File res/drawable/yes_sdk_ic_bank.xml from drawable resource ID #0x7f0800f6. If the resource you are trying to use is a vector resource, you may be referencing it in an unsupported way. See AppCompatDelegate.setCompatVectorFromResourcesEnabled() for more info.
+```
 For more info refer: 
 [About Android Plugin for Gradle 3.0.0](https://developer.android.com/studio/build/gradle-plugin-3-0-0.html)
 
