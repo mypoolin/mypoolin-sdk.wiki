@@ -1,5 +1,5 @@
 ### Introduction
-[![Mypoolin PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+[![WibmoPay PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
 [![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk-pg-lite/maven-metadata.xml.svg?style=flat-square)]()
 
 This is the documentation for integrating WibmoPay payment gateway on your Android app.
@@ -11,7 +11,7 @@ This is the documentation for integrating WibmoPay payment gateway on your Andro
    - Mobikwik
 
 # Integration
-## **Mypoolin PG Integration Steps in Android Studio**
+## **WibmoPay PG Integration Steps in Android Studio**
 ### Step 1. Download Repository
 #### Gradle
 Add this to your **project level** `build.gradle` file in your studio project
@@ -76,7 +76,7 @@ Or
  startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
 ```
 ## Callback URL
-The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - `admin@mypoolin.com` and we will configure it for you.
+The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - `admin@wibmopay.com` and we will configure it for you.
 
 The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
 
