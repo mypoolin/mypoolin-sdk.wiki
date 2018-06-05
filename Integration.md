@@ -1,4 +1,4 @@
-## **Mypoolin SDK Integration Steps in Android Studio**
+## **WibmoPay SDK Integration Steps in Android Studio**
 
 
 
