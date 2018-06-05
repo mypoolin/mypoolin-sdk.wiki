@@ -1,16 +1,16 @@
 ###  Introduction
 
-[![Mypoolin SDK ](https://img.shields.io/badge/sdk-Mypoolin%20SDK-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
+[![WibmoPay SDK ](https://img.shields.io/badge/sdk-Mypoolin%20SDK-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 [![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk/maven-metadata.xml.svg?style=flat-square)]()
 
-[![Mypoolin PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+[![WibmoPay PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
 [![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk-pg-lite/maven-metadata.xml.svg?style=flat-square)]()
 
 
-The Mypoolin Developer Documentation is the primary resource for all Mypoolin android sdk integration related information.
-Mypoolin provides a cashless and seamless payment experience to customers. 
+The WibmoPay Developer Documentation is the primary resource for all WibmoPay android sdk integration related information.
+WibmoPay provides a cashless and seamless payment experience to customers. 
 
-To register as a merchant on Mypoolin, please visit [here](https://mypoolin.com/api.html) or fill this [link](https://mypoolin.typeform.com/to/P0F5KJ).
+To register as a merchant on WibmoPay, please visit [here](https://mypoolin.com/api.html) or fill this [link](https://mypoolin.typeform.com/to/P0F5KJ).
 
 ## Integration
 visit 
