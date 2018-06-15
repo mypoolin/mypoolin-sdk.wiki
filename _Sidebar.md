@@ -20,7 +20,7 @@
       - [Group](https://github.com/mypoolin/mypoolin-sdk/wiki/Group-Splitting)
 + [Important Links](https://github.com/mypoolin/mypoolin-sdk/wiki/Important-Links)
 + [Sample APP]()
-+ [Payment Gateway(Wibmo Pay)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
++ [Payment Gateway(Wibmo Pay)](https://github.com/mypoolin/mypoolin-sdk/wiki/WibmoPay-Payment-Gateway)
 
 
 
