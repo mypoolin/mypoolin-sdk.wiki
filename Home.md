@@ -39,6 +39,6 @@ visit
 	- 4.3. Wallets
 	   - 4.3.1 Mobikwik
 	   - 4.3.1 Paytm
-	- 4.4 Netbanking (coming soon)
+	- 4.4 Netbanking
 
 
