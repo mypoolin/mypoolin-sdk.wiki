@@ -69,7 +69,8 @@ Or
  upi,
  cards*/
  pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, ""); //req  //dummy url  
- // https://pgupi.mypoolin.com/callback
+ // PRODUCTION  https://pgupi.mypoolin.com/callback
+ // TEST  https://testpgupi.mypoolin.com/callback
  pgBundle.putBoolean(SDKConstants.KEY_TEST, false); // for switching test& production
  Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
  pgIntent.putExtras(pgBundle);
