@@ -142,3 +142,12 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
         }
     }
 ```
+## Troubleshoot
+if you are getting `Manifest merger failed` issue then please add
+Please add following line to `AndroidManifest.xml` 
+```xml
+<Application ..
+..
+..
+tools:replace="android:theme,android:label">...</Application>
+``` 
