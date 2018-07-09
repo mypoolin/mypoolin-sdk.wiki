@@ -1,7 +1,7 @@
 #### Contents
 + [Home](https://github.com/mypoolin/mypoolin-sdk/wiki)
-+ [Payment Gateway(Wibmo Pay)](https://github.com/mypoolin/mypoolin-sdk/wiki/WibmoPay-Payment-Gateway)
-+ [Integration Mypoolin SDK](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
++ [Payment Gateway(Wibmo Pay) SDK](https://github.com/mypoolin/mypoolin-sdk/wiki/WibmoPay-Payment-Gateway)
++ [Integration WibmoPay UPI SDK](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
 + Documentaion
   - [Registration](https://github.com/mypoolin/mypoolin-sdk/wiki/UPI-Registration)
   - Payments
