@@ -25,7 +25,7 @@ Add this to your **project level** `build.gradle` file in your studio project
 
 Add this to your **module level** `build.gradle` file in your studio project
 > ```gradle
-> compile 'com.mypoolin:sdk-pg-lite:0.0.4'
+> compile 'com.mypoolin:sdk-pg-lite:0.0.6'
 > ```
 Or
 #### Maven
@@ -33,7 +33,7 @@ Or
  > <dependency>
  >     <groupId>com.mypoolin</groupId>
  >     <artifactId>sdk-pg-lite</artifactId>
- >     <version>0.0.4</version>
+ >     <version>0.0.6</version>
  > </dependency>
  > ```
 ---
