@@ -1,4 +1,4 @@
-## **WibmoPay SDK (only UPI) Integration Steps in Android Studio**
+## **Mypoolin SDK (only UPI) Integration Steps in Android Studio**
 For Payment Gateway (CC/DC/wallets/UPI collect/netbanking) visit [here](https://github.com/mypoolin/mypoolin-sdk/wiki/WibmoPay-Payment-Gateway)
 
 [![WibmoPay SDK ](https://img.shields.io/badge/sdk-Mypoolin%20SDK-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Integration)
