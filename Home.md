@@ -10,7 +10,7 @@
 The WibmoPay Developer Documentation is the primary resource for all WibmoPay android sdk integration related information.
 WibmoPay provides a cashless and seamless payment experience to customers. 
 
-To register as a merchant on WibmoPay, please visit [here](https://mypoolin.com/api.html) or fill this [link](https://mypoolin.typeform.com/to/P0F5KJ).
+To register as a merchant on WibmoPay, please visit [here](https://mypoolin.com/business/) or fill this [link](https://mypoolin.typeform.com/to/P0F5KJ).
 
 ## Integration
 visit 
