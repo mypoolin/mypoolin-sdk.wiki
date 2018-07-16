@@ -71,13 +71,14 @@ Or
  pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, ""); //req  //dummy url  
  // PRODUCTION  https://pgupi.mypoolin.com/callback
  // TEST  https://testpgupi.mypoolin.com/callback
+ // CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] )
  pgBundle.putBoolean(SDKConstants.KEY_TEST, false); // for switching test& production
  Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
  pgIntent.putExtras(pgBundle);
  startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
 ```
 ## Callback URL
-The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - `admin@wibmopay.com` and we will configure it for you.
+The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
 The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
 
