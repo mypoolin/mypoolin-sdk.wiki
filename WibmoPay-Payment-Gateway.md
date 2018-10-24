@@ -54,7 +54,7 @@ Or
 ```java
  Bundle pgBundle = new Bundle();
  pgBundle.putString("merchantName", <YOUR-MERCHANT-ID>); //req
- pgBundle.putString("merchantAmount", "1"); // int values //req
+ pgBundle.putString("merchantAmount", "1.00");  //req
  pgBundle.putString("merchantTxnId", <UNIQUE-TRANSACTION-ID>);//req
  pgBundle.putString("merchantKey", <YOUR-MERCHANT-KEY>); //req
  pgBundle.putString("payerName", ""); // optional
@@ -75,7 +75,7 @@ Or
  pgBundle.putBoolean(SDKConstants.KEY_TEST, false); // for switching test& production
  Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
  pgIntent.putExtras(pgBundle);
- startActivityForResult(pgIntent, <YPOUR-REQUEST-CODE>);
+ startActivityForResult(pgIntent, <YOUR-REQUEST-CODE>);
 ```
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
