@@ -109,12 +109,12 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 | STATUS CODES| Status| Description|
 |:---|:---:|:---:|
 |COMPLETED| Success| Success
-|PENDING | |
-|ABORTED | |
-|FAILED  | |(for cases where there is error in creation)
-|RETRIED | | (for cases where same merchant_txn_id is passed)
-|DECLINED | |
-|SETTLED | |
+|PENDING | | Same as ABORTED but when no response received  (user closes the app/browser)
+|ABORTED | | Transactions aborted by users midway (user cancels the transaction)
+|FAILED  | | for cases where there is error in creation
+|RETRIED | | for cases where same merchant_txn_id is passed
+|DECLINED | | In UPI when the collect request is declined by the user
+|SETTLED | |  COMPLETED transactions settled to your bank/distribution account in T+2
 
 
 ## `Status` for `RESULT_CANCELLED`
