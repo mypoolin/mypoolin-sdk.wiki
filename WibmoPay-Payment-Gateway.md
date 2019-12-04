@@ -69,8 +69,8 @@ Or
  upi,
  cards*/
  pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, ""); //req  //dummy url  
- // PRODUCTION  https://pgupi.mypoolin.com/callback
- // TEST  https://testpgupi.mypoolin.com/callback
+ // PRODUCTION  https://pgupi.wibmopay.com/callback
+ // TEST  https://testpgupi.wibmopay.com/callback
  // CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] )
  pgBundle.putBoolean(SDKConstants.KEY_TEST, false); // for switching test& production
  Intent pgIntent = new Intent(MainActivity.this, PgMerchantOrderActivity.class);
