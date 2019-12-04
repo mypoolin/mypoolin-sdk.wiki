@@ -63,13 +63,13 @@ Or
  pgBundle.putString("merchantMessage", "");// optional
  pgBundle.putString("payerEmailId", ""); // optional
  pgBundle.putString("merchantPaymentOption", "paytm,mobikwik,upi,cards"); // optional 
- pgBundle.putString("checksum", sha1(<YOUR-MERCHANT-ID>|<UNIQUE-TRANSACTION-ID>|<AMOUNT>|<YOUR-MERCHANT-KEY>)); //req
  // comma seprated values to enable mode of payments
  //ALLOWED options are 
  /*paytm,
  mobikwik,
- upi,
+ upi,nb
  cards*/
+ pgBundle.putString("checksum", sha1(<YOUR-MERCHANT-ID>|<UNIQUE-TRANSACTION-ID>|<AMOUNT>|<YOUR-MERCHANT-KEY>)); //req
  pgBundle.putString(SDKConstants.KEY_REQUEST_PARAM_MERCHANT_CALLBACK_URL, ""); //req  //dummy url  
  // PRODUCTION  https://pgupi.wibmopay.com/callback
  // TEST  https://testpgupi.wibmopay.com/callback
