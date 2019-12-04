@@ -2,7 +2,7 @@
 [![WibmoPay PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
 [![Maven metadata URI](https://img.shields.io/maven-metadata/v/http/central.maven.org/maven2/com/mypoolin/sdk-pg-lite/maven-metadata.xml.svg?style=flat-square)]()
 
-This is the documentation for integrating WibmoPay payment gateway on your Android app.
+This is the documentation for integrating the WibmoPay payment gateway on your Android app.
 #### Features
 + UPI
 + Cards
@@ -50,6 +50,7 @@ Or
 | `"payerEmailId"`|String | No
 | `"merchantPaymentOption"`|String | No
 | `"callbackurl"`|String | Yes
+| `"checksum"`|String | Yes
 
 ```java
  Bundle pgBundle = new Bundle();
@@ -62,6 +63,7 @@ Or
  pgBundle.putString("merchantMessage", "");// optional
  pgBundle.putString("payerEmailId", ""); // optional
  pgBundle.putString("merchantPaymentOption", "paytm,mobikwik,upi,cards"); // optional 
+ pgBundle.putString("checksum", sha1(<YOUR-MERCHANT-ID>|<UNIQUE-TRANSACTION-ID>|<AMOUNT>|<YOUR-MERCHANT-KEY>)); //req
  // comma seprated values to enable mode of payments
  //ALLOWED options are 
  /*paytm,
@@ -77,8 +79,43 @@ Or
  pgIntent.putExtras(pgBundle);
  startActivityForResult(pgIntent, <YOUR-REQUEST-CODE>);
 ```
+
+## Checksum creation and usage
+
+The checksum is a field used to validate the parameters of the transaction.
+To create the checksum we will require the following fields:
+
+1. Username (your merchant username)
+2. Merchant Transaction ID (merchant_txn_id)
+3. Amount to be requested (amount)
+4. Secret/API Key (your merchant secret)
+
+We create a verifying string in the following manner:
+
+```
+username|merchant_txn_id|amount|secret
+```
+
+Here we are using | (pipe) as a separator. Now we will hash this verifying string with sha512 algorithm
+and pass it in the calls
+
+## Sample Code for Checksum in JAVA  
+```Java
+ static String sha1(String input) throws NoSuchAlgorithmException {
+        MessageDigest mDigest = MessageDigest.getInstance("SHA-512");
+        byte[] result = mDigest.digest(input.getBytes());
+        StringBuffer sb = new StringBuffer();
+        for (int i = 0; i < result.length; i++) {
+            sb.append(Integer.toString((result[i] & 0xff) + 0x100, 16).substring(1));
+        }
+         
+        return sb.toString();
+    }
+```
+For testing of java checksum code please visit URL - http://tpcg.io/kc0v6z
+
 ## Callback URL
-The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
+The merchants are required to submit a redirection URL to report the completion of the order. You can share your desired redirection URL with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
 The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
 
@@ -111,8 +148,8 @@ onActivityResult(int requestCode, int resultCode, Intent data){}
 |COMPLETED| Success| Success
 |PENDING | | Same as ABORTED but when no response received  (user closes the app/browser)
 |ABORTED | | Transactions aborted by users midway (user cancels the transaction)
-|FAILED  | | for cases where there is error in creation
-|RETRIED | | for cases where same merchant_txn_id is passed
+|FAILED  | | for cases where there is an error in creation
+|RETRIED | | for cases where the same merchant_txn_id is passed
 |DECLINED | | In UPI when the collect request is declined by the user
 |SETTLED | |  COMPLETED transactions settled to your bank/distribution account in T+2
 
